@@ -6,7 +6,7 @@ PhysicsMaterial2D:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: AntiWall
+  m_Name: AntiWalllCling
   serializedVersion: 2
   friction: 0.000001
   bounciness: 0

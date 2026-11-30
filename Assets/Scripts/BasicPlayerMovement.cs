@@ -8,7 +8,7 @@ using TMPro;
 // using UnityEditor.Experimental.GraphView;
 using UnityEngine.SceneManagement;
 
-public class BasicPlayerMovement : MonoBehaviour, IUsesGameManager
+public class BasicPlayerMovement : MonoBehaviour
 {
     public LayerMask whatIsGround;
     public bool isGrounded;
@@ -47,16 +47,6 @@ public class BasicPlayerMovement : MonoBehaviour, IUsesGameManager
         myAnim = GetComponent<Animator>();
         mySprite = GetComponent<SpriteRenderer>();
         myCollider = GetComponent<Collider2D>();
-    }
-
-    void Start()
-    {
-        SetGameManagerDependency();
-    }
-
-    void SetGameManagerDependency()
-    {
-        this.gameManager = FindObjectsByType<GameManager>(FindObjectsSortMode.None)[0]; // should only have one game manager at start
     }
 
     // Update is called once per frame

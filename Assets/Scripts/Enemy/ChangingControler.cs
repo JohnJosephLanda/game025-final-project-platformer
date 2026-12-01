@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.Tilemaps;
 
 public class ChangingControler : MonoBehaviour
 {
@@ -27,6 +28,9 @@ public class ChangingControler : MonoBehaviour
     public Animator myAnim;
     public float attackSpeed;
     private bool inAttack = false;
+
+    public float respawnX;
+    public float respawnY;
 
     public LayerMask whatIsGround;
     public Transform groundCheck;
@@ -139,5 +143,13 @@ public class ChangingControler : MonoBehaviour
         myAnim.SetBool("InAttack", false);
         attackOnCooldown = attackCooldownAmount;
 
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.GetComponent<DamagePlayer>() != null && other.GetComponent<TilemapCollider2D>() != null)
+        {
+            this.transform.position = new Vector2(respawnX, respawnY);
+        }
     }
 }

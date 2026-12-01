@@ -453,7 +453,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -577, y: 297}
+  m_AnchoredPosition: {x: -757, y: 430}
   m_SizeDelta: {x: 384, y: 192}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6393425291627370831
@@ -617,7 +617,6 @@ MonoBehaviour:
   doubleJumpUnlocked: 0
   dashUnlocked: 0
   playerScale: 0.3
-  sanityText: {fileID: 0}
   iFrames: 0
   deathScreen: {fileID: 989343684906887877}
   sanityBar: {fileID: 2389813226252565415}

@@ -137,7 +137,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1.5, y: 1.5}
   m_EdgeRadius: 0
 --- !u!114 &2179104787295745070
 MonoBehaviour:
@@ -152,3 +152,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AddingPlatformButton
   linkedWall: {fileID: 0}
+  downSprite: {fileID: -459269723, guid: 8a15995c1ea3deb40bc4696ce97810d0, type: 3}

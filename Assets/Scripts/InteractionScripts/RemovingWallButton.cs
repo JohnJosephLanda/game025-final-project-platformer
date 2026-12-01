@@ -8,6 +8,14 @@ public class RemovingWallButton : MonoBehaviour, IUsesInputManager
     // private bool canInteract;
     private IInputManager _InputManager;
 
+    public Sprite downSprite;
+    private SpriteRenderer mySprite;
+
+    void Awake()
+    {
+        mySprite = GetComponent<SpriteRenderer>();
+    }
+
     void Start()
     {
         disappearingLinkedWallScript = linkedWall.GetComponent(typeof(DisappearingWall)) as DisappearingWall;
@@ -46,5 +54,6 @@ public class RemovingWallButton : MonoBehaviour, IUsesInputManager
     public void OnInteraction()
     {
         disappearingLinkedWallScript.ButtonClickedToRemoveWall();
+        mySprite.sprite = downSprite;
     }
 }

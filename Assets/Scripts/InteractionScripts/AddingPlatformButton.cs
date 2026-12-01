@@ -8,6 +8,14 @@ public class AddingPlatformButton : MonoBehaviour, IUsesInputManager
     // private bool canInteract;
     private IInputManager _InputManager;
 
+    public Sprite downSprite;
+    private SpriteRenderer mySprite;
+
+    void Awake()
+    {
+        mySprite = GetComponent<SpriteRenderer>();
+    }
+
     void Start()
     {
         appearingLinkedPlatformScript = linkedWall.GetComponent(typeof(AppearingPlatform)) as AppearingPlatform;
@@ -46,5 +54,6 @@ public class AddingPlatformButton : MonoBehaviour, IUsesInputManager
     public void OnInteraction()
     {
         appearingLinkedPlatformScript.ButtonClickedToAddPlatform();
+        mySprite.sprite = downSprite;
     }
 }

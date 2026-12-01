@@ -27,7 +27,7 @@ public class BasicPlayerMovement : MonoBehaviour
     public float playerScale = 0.4f;
 
     private int sanity = 100;
-    private float accerate = 0.5f;
+    private float accerate = 0.8f;
 
     private Animator myAnim;
     private SpriteRenderer mySprite;

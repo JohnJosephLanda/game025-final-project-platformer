@@ -380,6 +380,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamagePlayer
   damage: 100
+  knockbackAmount: 0
+  knockbackDuration: 0
+  direction: 0
+  ignoreIFrames: 1
 --- !u!1 &6520980374668397548
 GameObject:
   m_ObjectHideFlags: 0

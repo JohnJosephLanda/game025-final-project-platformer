@@ -28,6 +28,7 @@ public class ChangeScene : MonoBehaviour
 
     public void LoadScene(string scene, int spawnLocation)
     {
+        // Debug.Log("Loading "+scene+" at spawn point "+spawnLocation);
         gameManager.ChangeSceneProcess(scene, spawnLocation);
     }
 }

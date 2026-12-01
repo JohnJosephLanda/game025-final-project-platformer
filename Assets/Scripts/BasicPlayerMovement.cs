@@ -69,9 +69,14 @@ public class BasicPlayerMovement : MonoBehaviour
     public void SetGameManagerDependency()
     {
         this.gameManager = FindObjectsByType<GameManager>(FindObjectsSortMode.None)[0]; // should only have one game manager at start
-        gameManager.EnterSceneChecklist(gameManager.GetCurrentSceneName(), gameManager.GetRespawnLocation());
-        SpawnToCorrectLocation();
+        Scene currentScene = SceneManager.GetActiveScene();
+        gameManager.EnterSceneChecklist(currentScene.name, gameManager.GetRespawnLocation());
     }
+
+
+
+
+
 
     // Update is called once per frame
     void FixedUpdate()
@@ -109,6 +114,16 @@ public class BasicPlayerMovement : MonoBehaviour
 
     void Update()
     {
+        // game manager glitch fixes
+        if (gameManager == null)
+        {
+            SetGameManagerDependency(); 
+            Scene currentScene = SceneManager.GetActiveScene();
+            gameManager.SceneRespawnSetup(currentScene.name, gameManager.GetRespawnLocation());
+            gameManager.EnterSceneChecklist(currentScene.name, gameManager.GetRespawnLocation());
+        }
+
+        // standard update movement
         if (state == 0 || state == 1)
         {
             if (isGrounded)
@@ -274,7 +289,7 @@ public class BasicPlayerMovement : MonoBehaviour
 
 
 
-    private void SpawnToCorrectLocation()
+    public void SpawnToCorrectLocation()
     {
         int spawnLocation = gameManager.GetRespawnLocation();
         transform.position = spawnLocationObjects[spawnLocation].transform.position;

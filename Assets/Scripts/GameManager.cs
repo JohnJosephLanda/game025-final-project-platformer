@@ -69,6 +69,13 @@ public class GameManager : MonoBehaviour
         
         SetPlayerAttributes();
         // Debug.Log("set player attribute function finished");
+
+        if (this._CurrentScene != currentScene)
+        {
+            Debug.Log("scene glitch happened last transition");
+        }
+        playerScript.SpawnToCorrectLocation();
+        // Debug.Log(this._CurrentScene+this._PrevScene+respawnLocation+_RespawnLocationInScene);
     }
 
 
@@ -89,11 +96,12 @@ public class GameManager : MonoBehaviour
     }
 
 
-    private void SceneRespawnSetup(string currentScene, int respawnLocation)
+    public void SceneRespawnSetup(string currentScene, int respawnLocation)
     {
         _PrevScene = _CurrentScene;
         _CurrentScene = currentScene;
         _RespawnLocationInScene = respawnLocation;
+        // Debug.Log(this._CurrentScene+respawnLocation+_RespawnLocationInScene);
     }
 
 

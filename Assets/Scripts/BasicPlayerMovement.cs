@@ -156,7 +156,7 @@ public class BasicPlayerMovement : MonoBehaviour
         myCollider.enabled = false;
         myRigidBody.gravityScale = 0;
         transform.localScale = new Vector2(-playerScale, playerScale);
-        myRigidBody.linearVelocity = new Vector2(-40, 2);
+        myRigidBody.linearVelocity = new Vector2(0, 10);
         gameManager.ResetSanity();
     }
 

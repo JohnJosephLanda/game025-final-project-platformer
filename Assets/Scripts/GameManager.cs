@@ -39,6 +39,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         EnterSceneChecklist("Mansion1", 0);
+        SceneRespawnSetup("Mansion1", 0);
     }
 
 
@@ -50,7 +51,8 @@ public class GameManager : MonoBehaviour
     public void ChangeSceneProcess(string sceneName, int spawnLocation) {
         UpdatePlayerStatus();
         SceneManager.LoadScene(sceneName);
-        EnterSceneChecklist(sceneName, spawnLocation);
+        SceneRespawnSetup(sceneName, spawnLocation);
+        // EnterSceneChecklist(sceneName, spawnLocation); // will be called by player script if needed
     }
 
     public void EnterSceneChecklist(string currentScene, int respawnLocation)
@@ -58,7 +60,7 @@ public class GameManager : MonoBehaviour
         // Debug.Log("started scene checklist");
         // SetDependencies(); // individual scripts can do this themselves
         
-        SceneRespawnSetup(currentScene, respawnLocation);
+        // SceneRespawnSetup(currentScene, respawnLocation);
         // Debug.Log("respawn setup function finished");
         
         GetPlayerAttributes();

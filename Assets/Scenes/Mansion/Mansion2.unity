@@ -15031,6 +15031,7 @@ MonoBehaviour:
   knockbackAmount: 0
   knockbackDuration: 0
   direction: 0
+  ignoreIFrames: 1
 --- !u!19719996 &617495256
 TilemapCollider2D:
   m_ObjectHideFlags: 0

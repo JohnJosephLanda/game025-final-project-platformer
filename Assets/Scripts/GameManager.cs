@@ -32,6 +32,8 @@ public class GameManager : MonoBehaviour
         }
 
         DontDestroyOnLoad(this.gameObject);
+        
+        SceneRespawnSetup("Mansion1", 0); // script is located in level 1 and needs the respawn to be set up there
 
         Debug.Log("finished awake function");
     }
@@ -39,7 +41,6 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         EnterSceneChecklist("Mansion1", 0);
-        SceneRespawnSetup("Mansion1", 0);
     }
 
 

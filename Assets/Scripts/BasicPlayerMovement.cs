@@ -44,6 +44,8 @@ public class BasicPlayerMovement : MonoBehaviour
 
     private GameManager gameManager;
 
+    [SerializeField] private GameObject[] spawnLocationObjects;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -52,11 +54,17 @@ public class BasicPlayerMovement : MonoBehaviour
         mySprite = GetComponent<SpriteRenderer>();
         myCollider = GetComponent<Collider2D>();
         playerFlashlight = GetComponent<Light2D>();
+
+        if (spawnLocationObjects.Length <= 0)
+        {
+            throw new ArgumentNullException("Must have at least one spawn location for the player.");
+        }
     }
 
     void Start()
     {
         SetGameManagerDependency();
+        SpawnToCorrectLocation();
     }
 
     public void SetGameManagerDependency()
@@ -259,6 +267,18 @@ public class BasicPlayerMovement : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+
+
+
+
+
+
+
+    private void SpawnToCorrectLocation()
+    {
+        int spawnLocation = gameManager.GetRespawnLocation();
+        transform.position = spawnLocationObjects[spawnLocation].transform.position;
+    }
 
 
 

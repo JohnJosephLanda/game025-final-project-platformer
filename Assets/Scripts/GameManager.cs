@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,7 +7,7 @@ public class GameManager : MonoBehaviour
 {
     private string _CurrentScene;
     private string _PrevScene;
-    private int _RespawnLocationInScene; // starts at 0
+    private int _RespawnLocationInScene = 0; // starts at 0
 
     private bool _DoubleJumpUnlocked = false;
     private bool _DashUnlocked = false;
@@ -40,14 +41,18 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        EnterSceneChecklist("Mansion1", 0);
+        // EnterSceneChecklist("Mansion1", 0);
     }
 
 
 
 
 
-
+    public void StartGame()
+    {
+        SceneManager.LoadScene("Mansion1");
+        SceneRespawnSetup("Mansion1", 0);
+    }
 
     public void ChangeSceneProcess(string sceneName, int spawnLocation) {
         UpdatePlayerStatus();
@@ -70,10 +75,6 @@ public class GameManager : MonoBehaviour
         SetPlayerAttributes();
         // Debug.Log("set player attribute function finished");
 
-        if (this._CurrentScene != currentScene)
-        {
-            Debug.Log("scene glitch happened last transition");
-        }
         playerScript.SpawnToCorrectLocation();
         // Debug.Log(this._CurrentScene+this._PrevScene+respawnLocation+_RespawnLocationInScene);
     }

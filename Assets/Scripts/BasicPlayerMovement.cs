@@ -326,6 +326,11 @@ public class BasicPlayerMovement : MonoBehaviour
         this.sanity = sanity;
     }
 
+    public void SetGameManager(GameManager gameManager)
+    {
+        this.gameManager = gameManager;
+    }
+
 
 
 

@@ -331,9 +331,14 @@ public class BasicPlayerMovement : MonoBehaviour
         dashUnlocked = dash;
     }
 
-    public void SetSanity(int sanity)
+    public void SetSanity(int newSanity)
     {
-        this.sanity = sanity;
+        if (newSanity % 10 != 0)
+        {
+            throw new ArgumentException("newSanity must be a multiple of 10");
+        }
+        this.sanity = newSanity;
+        sanityBar.sprite = sanitySprite[((sanity / 10))];
     }
 
     public void SetGameManager(GameManager gameManager)

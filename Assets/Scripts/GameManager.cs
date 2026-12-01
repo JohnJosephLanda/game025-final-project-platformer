@@ -27,16 +27,19 @@ public class GameManager : MonoBehaviour
 
         if (objs.Length > 1)
         {
+            Debug.Log("Deleted game manager clone");
             Destroy(this.gameObject);
         }
 
         DontDestroyOnLoad(this.gameObject);
 
-        Debug.Log("here2");
-
-        EnterSceneChecklist("Mansion1", 0);
+        Debug.Log("finished awake function");
     }
 
+    void Start()
+    {
+        EnterSceneChecklist("Mansion1", 0);
+    }
 
 
 
@@ -52,11 +55,17 @@ public class GameManager : MonoBehaviour
 
     public void EnterSceneChecklist(string currentScene, int respawnLocation)
     {
-        // SetDependencies(); // most scripts can do this themselves
+        // Debug.Log("started scene checklist");
+        // SetDependencies(); // individual scripts can do this themselves
+        
         SceneRespawnSetup(currentScene, respawnLocation);
+        // Debug.Log("respawn setup function finished");
+        
         GetPlayerAttributes();
+        // Debug.Log("get player attribute function finished");
+        
         SetPlayerAttributes();
-        Debug.Log("here");
+        // Debug.Log("set player attribute function finished");
     }
 
 
@@ -67,6 +76,8 @@ public class GameManager : MonoBehaviour
 
     private void UpdatePlayerStatus()
     {
+        if (playerScript == null) {GetPlayerAttributes();}
+
         _FlashlightInnerAngle = playerScript.GetFlashlightInnerAngle();
         _FlashlightOuterAngle = playerScript.GetFlashlightOuterAngle();
         _DoubleJumpUnlocked = playerScript.GetDoubleJumpUnlocked();
@@ -97,4 +108,18 @@ public class GameManager : MonoBehaviour
         playerScript.SetAbilities(_DoubleJumpUnlocked, _DashUnlocked);
         playerScript.SetSanity(_Sanity);
     }
+
+
+
+
+
+
+
+    /*
+    Getters and setters
+    */
+
+    public string GetCurrentSceneName() {return _CurrentScene;}
+
+    public int GetRespawnLocation() {return _RespawnLocationInScene;}
 }

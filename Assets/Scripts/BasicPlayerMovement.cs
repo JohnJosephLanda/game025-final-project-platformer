@@ -62,6 +62,7 @@ public class BasicPlayerMovement : MonoBehaviour, IUsesGameManager
     public void SetGameManagerDependency()
     {
         this.gameManager = FindObjectsByType<GameManager>(FindObjectsSortMode.None)[0]; // should only have one game manager at start
+        gameManager.EnterSceneChecklist(gameManager.GetCurrentSceneName(), gameManager.GetRespawnLocation());
     }
 
     // Update is called once per frame

@@ -64,13 +64,13 @@ public class BasicPlayerMovement : MonoBehaviour
     void Start()
     {
         SetGameManagerDependency();
-        SpawnToCorrectLocation();
     }
 
     public void SetGameManagerDependency()
     {
         this.gameManager = FindObjectsByType<GameManager>(FindObjectsSortMode.None)[0]; // should only have one game manager at start
         gameManager.EnterSceneChecklist(gameManager.GetCurrentSceneName(), gameManager.GetRespawnLocation());
+        SpawnToCorrectLocation();
     }
 
     // Update is called once per frame

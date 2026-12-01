@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using TMPro;
 // using UnityEditor.Experimental.GraphView;
 using UnityEngine.SceneManagement;
+using UnityEngine.Rendering.Universal;
 
 public class BasicPlayerMovement : MonoBehaviour
 {
@@ -31,6 +32,7 @@ public class BasicPlayerMovement : MonoBehaviour
 
     private Animator myAnim;
     private SpriteRenderer mySprite;
+    private Light2D playerFlashlight;
 
     private float knockbackDuration;
     private float knockbackAmount;
@@ -40,14 +42,41 @@ public class BasicPlayerMovement : MonoBehaviour
     private Collider2D myCollider;
     private bool death;
 
+    private GameManager gameManager;
+
+    [SerializeField] private GameObject[] spawnLocationObjects;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         myRigidBody = GetComponent<Rigidbody2D>();
         myAnim = GetComponent<Animator>();
         mySprite = GetComponent<SpriteRenderer>();
         myCollider = GetComponent<Collider2D>();
+        playerFlashlight = GetComponent<Light2D>();
+
+        if (spawnLocationObjects.Length <= 0)
+        {
+            throw new ArgumentNullException("Must have at least one spawn location for the player.");
+        }
     }
+
+    void Start()
+    {
+        SetGameManagerDependency();
+    }
+
+    public void SetGameManagerDependency()
+    {
+        this.gameManager = FindObjectsByType<GameManager>(FindObjectsSortMode.None)[0]; // should only have one game manager at start
+        Scene currentScene = SceneManager.GetActiveScene();
+        gameManager.EnterSceneChecklist(currentScene.name, gameManager.GetRespawnLocation());
+    }
+
+
+
+
+
 
     // Update is called once per frame
     void FixedUpdate()
@@ -85,6 +114,16 @@ public class BasicPlayerMovement : MonoBehaviour
 
     void Update()
     {
+        // game manager glitch fixes
+        if (gameManager == null)
+        {
+            SetGameManagerDependency(); 
+            Scene currentScene = SceneManager.GetActiveScene();
+            gameManager.SceneRespawnSetup(currentScene.name, gameManager.GetRespawnLocation());
+            gameManager.EnterSceneChecklist(currentScene.name, gameManager.GetRespawnLocation());
+        }
+
+        // standard update movement
         if (state == 0 || state == 1)
         {
             if (isGrounded)
@@ -140,7 +179,8 @@ public class BasicPlayerMovement : MonoBehaviour
         myCollider.enabled = false;
         myRigidBody.gravityScale = 0;
         transform.localScale = new Vector2(-playerScale, playerScale);
-        myRigidBody.linearVelocity = new Vector2(-40, 2);
+        myRigidBody.linearVelocity = new Vector2(0, 10);
+        gameManager.ResetSanity();
     }
 
 
@@ -158,6 +198,10 @@ public class BasicPlayerMovement : MonoBehaviour
         {
             return EnableDash();
         }
+        if (item == ItemEnum.flashlightBuff)
+        {
+            return EnableDash();
+        }
         
         return false;
     }
@@ -165,13 +209,13 @@ public class BasicPlayerMovement : MonoBehaviour
 
 
 
-    private bool EnableDoubleJump()
+    public bool EnableDoubleJump()
     {
         doubleJumpUnlocked = true;
         return doubleJumpUnlocked;
     }
     
-    private bool EnableDash()
+    public bool EnableDash()
     {
         dashUnlocked = true;
         return dashUnlocked;
@@ -179,17 +223,30 @@ public class BasicPlayerMovement : MonoBehaviour
 
 
 
-    private bool DisableDoubleJump()
+    public bool DisableDoubleJump()
     {
         doubleJumpUnlocked = false;
         return !doubleJumpUnlocked; // should be true if code works
     }
     
-    private bool DisableDash()
+    public bool DisableDash()
     {
         dashUnlocked = false;
         return !dashUnlocked; // should be true if code works
     }
+
+
+    public bool ChangeFlashlightSize()
+    {
+        playerFlashlight.pointLightInnerAngle += 10f;
+        playerFlashlight.pointLightOuterAngle += 10f;
+        return true;
+    }
+
+
+
+
+
 
     public void startKnockback(float duration, float amount, int where)
     {
@@ -220,8 +277,86 @@ public class BasicPlayerMovement : MonoBehaviour
         for (int i = 0; i < 16; i++)
         {
             deathScreen.color = new Color(0, 0, 0, (i / 10.0f));
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(0.05f);
         }
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+
+
+
+
+
+
+
+    public void SpawnToCorrectLocation()
+    {
+        int spawnLocation = gameManager.GetRespawnLocation();
+        transform.position = spawnLocationObjects[spawnLocation].transform.position;
+    }
+
+
+
+
+
+
+
+
+
+    /*
+    
+    getter and setter methods
+
+    */
+
+    public void SetFlashlightSize(float innerAngle, float outerAngle)
+    {
+        playerFlashlight.pointLightInnerAngle = innerAngle;
+        playerFlashlight.pointLightOuterAngle = outerAngle;
+    }
+
+    public void SetAbilities(bool doubleJump, bool dash)
+    {
+        doubleJumpUnlocked = doubleJump;
+        dashUnlocked = dash;
+    }
+
+    public void SetSanity(int sanity)
+    {
+        this.sanity = sanity;
+    }
+
+    public void SetGameManager(GameManager gameManager)
+    {
+        this.gameManager = gameManager;
+    }
+
+
+
+
+
+    public float GetFlashlightInnerAngle()
+    {
+        return playerFlashlight.pointLightInnerAngle;
+    }
+
+    public float GetFlashlightOuterAngle()
+    {
+        return playerFlashlight.pointLightOuterAngle;
+    }
+
+    public bool GetDoubleJumpUnlocked()
+    {
+        return doubleJumpUnlocked;
+    }
+
+    public bool GetDashUnlocked()
+    {
+        return dashUnlocked;
+    }
+
+    public int GetSanity()
+    {
+        return sanity;
     }
 }

@@ -8737,6 +8737,37 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &1104420213
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1104420214}
+  m_Layer: 0
+  m_Name: Spawn1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1104420214
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104420213}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 7.7994604, y: 0.17413998, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1361851357}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1214412637
 GameObject:
   m_ObjectHideFlags: 0
@@ -8864,6 +8895,39 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &1361851356
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1361851357}
+  m_Layer: 0
+  m_Name: PlayerSpawnLocations
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1361851357
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361851356}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 10.46054, y: 0.70586, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1855251873}
+  - {fileID: 1104420214}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1829417811
 GameObject:
   m_ObjectHideFlags: 0
@@ -8912,6 +8976,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamagePlayer
   damage: 100
+  knockbackAmount: 0
+  knockbackDuration: 0
+  direction: 0
 --- !u!19719996 &1829417814
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -9156,6 +9223,37 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &1855251872
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1855251873}
+  m_Layer: 0
+  m_Name: Spawn0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1855251873
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1855251872}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -10.09054, y: 1.9341401, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1361851357}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1863093511
 GameObject:
   m_ObjectHideFlags: 0
@@ -9291,6 +9389,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3599288577491431514, guid: b95c5ca9d92a191468af25d24501e4be, type: 3}
+      propertyPath: spawnLocations.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599288577491431514, guid: b95c5ca9d92a191468af25d24501e4be, type: 3}
+      propertyPath: spawnLocationObjects.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599288577491431514, guid: b95c5ca9d92a191468af25d24501e4be, type: 3}
+      propertyPath: 'spawnLocationObjects.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1855251872}
+    - target: {fileID: 3599288577491431514, guid: b95c5ca9d92a191468af25d24501e4be, type: 3}
+      propertyPath: 'spawnLocationObjects.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1104420213}
     - target: {fileID: 6033024058486357831, guid: b95c5ca9d92a191468af25d24501e4be, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.35999966
@@ -9352,6 +9466,10 @@ PrefabInstance:
       propertyPath: sceneName
       value: Mansion2
       objectReference: {fileID: 0}
+    - target: {fileID: 1784288522117373336, guid: 1f42cb8df2a68b34ab0d73c262f99b28, type: 3}
+      propertyPath: gameManager
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3251256607150043373, guid: 1f42cb8df2a68b34ab0d73c262f99b28, type: 3}
       propertyPath: m_LocalPosition.x
       value: 22.46
@@ -9405,6 +9523,7 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1361851357}
   - {fileID: 720367912}
   - {fileID: 2049487406}
   - {fileID: 812619879}

@@ -25,7 +25,6 @@ public class BasicPlayerMovement : MonoBehaviour
     private float dashCoolDown;
     private int state = 0;
     public float playerScale = 0.4f;
-    public TextMeshProUGUI sanityText;
 
     private int sanity = 100;
     private float accerate = 0.5f;
@@ -156,7 +155,6 @@ public class BasicPlayerMovement : MonoBehaviour
             iFrames -= Time.deltaTime;
         if (dashCoolDown > 0)
             dashCoolDown -= Time.deltaTime;
-        sanityText.text = "Sanity: " + sanity;
     }
 
     private IEnumerator Dash()
@@ -174,7 +172,10 @@ public class BasicPlayerMovement : MonoBehaviour
     public void TakeDamage(int damage)
     {
         sanity -= damage;
-        sanityBar.sprite = sanitySprite[((sanity / 10))];
+        if (sanity <= 0)
+            sanityBar.sprite = sanitySprite[0];
+        else
+            sanityBar.sprite = sanitySprite[((sanity / 10))];
         iFrames = 1f;
         if (sanity <= 0)
             Death();

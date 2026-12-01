@@ -12,10 +12,11 @@ public class ChangingControler : MonoBehaviour
     public int moveSpeed;
     public float extraLightDuration;
     private bool extraLight = false;
-    public GameObject target;
+    private GameObject target;
     private Rigidbody2D myRigidBody;
     public float accerate;
     public float scale;
+    public Collider2D hornDamageBox;
 
     private bool playerInRange;
     public float plyaerCheckRaduis;
@@ -27,21 +28,33 @@ public class ChangingControler : MonoBehaviour
     public float attackSpeed;
     private bool inAttack = false;
 
+    public LayerMask whatIsGround;
+    public Transform groundCheck;
+    public float groundCheckRadius;
+    private bool groundAhead;
+    private bool wallAhead;
+    public Transform wallCheck;
+    public float wallCheckRaduis;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         myRigidBody = GetComponent<Rigidbody2D>();
+        target = GameObject.Find("Player");
     }
 
     // Update is called once per frame
     void Update()
     {
+        groundAhead = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, whatIsGround);
+        wallAhead = Physics2D.OverlapCircle(wallCheck.position, wallCheckRaduis, whatIsGround);
         isInLight = Physics2D.OverlapCircle(lightCheck.position, lightCheckRaduis, whatIsLight);
         if (isInLight)
         {
             angryVisual.SetActive(true);
             happyVisual.SetActive(false);
+            hornDamageBox.enabled = true;
         }
         else if (!isInLight && angryVisual.activeSelf && extraLight == false)
         {
@@ -59,7 +72,7 @@ public class ChangingControler : MonoBehaviour
             {
                 inAttack = true;
                 myAnim.SetBool("InAttack", true);
-                StartCoroutine(attack());
+                StartCoroutine(attack(false));
             }
 
 
@@ -79,6 +92,16 @@ public class ChangingControler : MonoBehaviour
                     myRigidBody.linearVelocity = new Vector2(-moveSpeed, myRigidBody.linearVelocity.y);
                 transform.localScale = new Vector2(scale, scale);
             }
+
+            if (!inAttack && (wallAhead || !groundAhead))
+            {
+                inAttack = true;
+                myAnim.SetBool("InAttack", true);
+                if (!groundAhead)
+                    StartCoroutine(attack(true));
+                else 
+                    StartCoroutine(attack(false));
+            }
         }
     }
 
@@ -89,14 +112,15 @@ public class ChangingControler : MonoBehaviour
         {
             angryVisual.SetActive(false);
             happyVisual.SetActive(true);
+            hornDamageBox.enabled = false;
         }
         extraLight = false;
         myRigidBody.linearVelocity = new Vector2(0, myRigidBody.linearVelocity.y);
     }
 
-    private IEnumerator attack()
+    private IEnumerator attack(bool inverse)
     {
-        if (target.transform.position.x >= transform.position.x)
+        if ((target.transform.position.x >= transform.position.x && !inverse) || (target.transform.position.x <= transform.position.x && inverse))
         {
             myRigidBody.linearVelocity = new Vector2(attackSpeed, (3f + (target.transform.position.y - this.transform.position.y)));
             transform.localScale = new Vector2(-scale, scale);

@@ -676,8 +676,8 @@ MonoBehaviour:
   jumpSpeed: 10
   moveSpeed: 7
   dashSpeed: 35
-  doubleJumpUnlocked: 1
-  dashUnlocked: 1
+  doubleJumpUnlocked: 0
+  dashUnlocked: 0
   playerScale: 0.3
   sanityText: {fileID: 7371767998968699393}
   iFrames: 0

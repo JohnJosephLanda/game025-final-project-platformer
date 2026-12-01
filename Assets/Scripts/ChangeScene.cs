@@ -9,7 +9,12 @@ public class ChangeScene : MonoBehaviour
 
     void Start()
     {
-        gameManager = FindObjectsByType<GameManager>(FindObjectsSortMode.None)[0]; // should only have one game manager at start
+        SetGameManagerDependency();
+    }
+
+    public void SetGameManagerDependency()
+    {
+        this.gameManager = FindObjectsByType<GameManager>(FindObjectsSortMode.None)[0]; // should only have one game manager at start
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -23,6 +28,7 @@ public class ChangeScene : MonoBehaviour
 
     public void LoadScene(string scene, int spawnLocation)
     {
+        // Debug.Log("Loading "+scene+" at spawn point "+spawnLocation);
         gameManager.ChangeSceneProcess(scene, spawnLocation);
     }
 }

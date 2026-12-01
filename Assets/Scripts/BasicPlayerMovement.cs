@@ -157,6 +157,7 @@ public class BasicPlayerMovement : MonoBehaviour, IUsesGameManager
         myRigidBody.gravityScale = 0;
         transform.localScale = new Vector2(-playerScale, playerScale);
         myRigidBody.linearVelocity = new Vector2(-40, 2);
+        gameManager.ResetSanity();
     }
 
 

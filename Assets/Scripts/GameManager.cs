@@ -119,7 +119,9 @@ public class GameManager : MonoBehaviour
     Getters and setters
     */
 
-    public string GetCurrentSceneName() {return _CurrentScene;}
+    public string GetCurrentSceneName() { return _CurrentScene; }
 
-    public int GetRespawnLocation() {return _RespawnLocationInScene;}
+    public int GetRespawnLocation() { return _RespawnLocationInScene; }
+
+    public void ResetSanity() { _Sanity = 100; }
 }

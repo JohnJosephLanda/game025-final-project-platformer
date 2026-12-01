@@ -41,6 +41,8 @@ public class BasicPlayerMovement : MonoBehaviour
     public Image deathScreen;
     private Collider2D myCollider;
     private bool death;
+    public Image sanityBar;
+    public Sprite[] sanitySprite = new Sprite[11];
 
     private GameManager gameManager;
 
@@ -114,6 +116,7 @@ public class BasicPlayerMovement : MonoBehaviour
 
     void Update()
     {
+        myAnim.SetBool("DoubleJump", false);
         // game manager glitch fixes
         if (gameManager == null)
         {
@@ -132,7 +135,10 @@ public class BasicPlayerMovement : MonoBehaviour
             if (Input.GetButtonDown("Jump") && (isGrounded || (doubleJump && doubleJumpUnlocked)))
             {
                 if (!isGrounded)
+                {
                     doubleJump = false;
+                    myAnim.SetBool("DoubleJump", true);
+                }
                 myRigidBody.linearVelocity = new Vector2(myRigidBody.linearVelocity.x, jumpSpeed);
             }
         }
@@ -155,9 +161,11 @@ public class BasicPlayerMovement : MonoBehaviour
 
     private IEnumerator Dash()
     {
+        myAnim.SetBool("Dash", true);
         myRigidBody.linearVelocity = new Vector2((dashSpeed * transform.localScale.x), 0);  
         myRigidBody.gravityScale = 0;
         yield return new WaitForSeconds(0.6f);
+        myAnim.SetBool("Dash", false);
         myRigidBody.gravityScale = 2;
         state = 0;
         dashCoolDown = 1;
@@ -166,6 +174,7 @@ public class BasicPlayerMovement : MonoBehaviour
     public void TakeDamage(int damage)
     {
         sanity -= damage;
+        sanityBar.sprite = sanitySprite[((sanity / 10))];
         iFrames = 1f;
         if (sanity <= 0)
             Death();

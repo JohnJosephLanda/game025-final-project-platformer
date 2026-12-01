@@ -8,6 +8,7 @@ public class DamagePlayer : MonoBehaviour
     public float knockbackAmount;
     public float knockbackDuration;
     public int direction;
+    public bool ignoreIFrames = false;
 
     void Start()
     {
@@ -16,8 +17,7 @@ public class DamagePlayer : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-
-        if (other.CompareTag("Player") && player.iFrames <= 0) 
+        if (other.CompareTag("Player") && (player.iFrames <= 0 || ignoreIFrames)) 
         {
             if (other.transform.position.x < transform.position.x)
                 direction = -1;

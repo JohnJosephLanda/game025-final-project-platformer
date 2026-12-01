@@ -46,6 +46,8 @@ public class ChangingControler : MonoBehaviour
     {
         myRigidBody = GetComponent<Rigidbody2D>();
         target = GameObject.Find("Player");
+        respawnX = this.transform.position.x;
+        respawnY = this.transform.position.y;
     }
 
     // Update is called once per frame

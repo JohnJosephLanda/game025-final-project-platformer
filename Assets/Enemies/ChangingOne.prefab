@@ -396,6 +396,8 @@ MonoBehaviour:
   attackCooldownAmount: 5
   myAnim: {fileID: 6857899140257344579}
   attackSpeed: 15
+  respawnX: 0
+  respawnY: 0
   whatIsGround:
     serializedVersion: 2
     m_Bits: 8
@@ -416,9 +418,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamagePlayer
   damage: 10
-  knockbackAmount: 10
+  knockbackAmount: 20
   knockbackDuration: 0.35
   direction: 0
+  ignoreIFrames: 0
 --- !u!70 &3474412688713061509
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -951,3 +954,4 @@ MonoBehaviour:
   knockbackAmount: 10
   knockbackDuration: 0.35
   direction: 0
+  ignoreIFrames: 0

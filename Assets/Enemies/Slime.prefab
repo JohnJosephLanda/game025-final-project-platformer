@@ -757,6 +757,7 @@ MonoBehaviour:
   wallCheckRaduis: 0.34301284
   moveSpeed: 5
   myScale: 1
+  isInMainMenu: 0
 --- !u!114 &4232843008552091781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -769,10 +770,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2cf8f1dfb778fb4fab85d7d64bd221c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamagePlayer
-  damage: 10
+  damage: 30
   knockbackAmount: 10
   knockbackDuration: 0.35
   direction: 0
+  ignoreIFrames: 0
 --- !u!70 &7334278365741755512
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -832,3 +834,5 @@ MonoBehaviour:
   eyes:
   - {fileID: 6923399723349263759}
   - {fileID: 2561153393863577824}
+  lightSpeed: 2
+  darkSpeed: 8

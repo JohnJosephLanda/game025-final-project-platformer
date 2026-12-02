@@ -158,4 +158,17 @@ public class RatKing : MonoBehaviour
             changeControllerScripts[i].SetAlwaysAngry(true);
         }
     }
+
+
+
+
+    public void SetPhase(int phase)
+    {
+        this.phase = phase;
+        for (int i = 0; i < phase-1; i++)
+        {
+            if (i < summons.Length && summons[i] != null)
+                summons[i].SetActive(true);
+        }
+    }
 }

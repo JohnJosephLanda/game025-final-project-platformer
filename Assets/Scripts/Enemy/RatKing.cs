@@ -13,13 +13,14 @@ public class RatKing : MonoBehaviour
     private float recoverTime = -10;
     private bool invuln = false;
     private bool noAttack = false;
-    private float lightRatio = 1.1f;
+    private float lightRatio = 3f;
 
     private int lightLevel;
     public int neededLight;
     private int phase;
     public GameObject rat;
     public GameObject exit;
+    public GameObject[] summons;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -57,7 +58,7 @@ public class RatKing : MonoBehaviour
         {
             lightLevel = 0;
             headLight.intensity = ((lightLevel * lightRatio) / neededLight);
-            neededLight += 500;
+            neededLight += 400;
             phase++;
             print(phase);
             StartCoroutine(changePhase());
@@ -74,7 +75,9 @@ public class RatKing : MonoBehaviour
     {
         invuln = true;
         noAttack = true;
-        yield return new WaitForSeconds(1.0f);
+        if (phase <= summons.Length && summons[phase - 1] != null)
+            summons[phase -1].SetActive(true);
+        yield return new WaitForSeconds(3.0f);
         invuln = false;
         noAttack = false;
     }

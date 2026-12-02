@@ -3405,8 +3405,8 @@ Tilemap:
   - first: {x: 10, y: -4, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 4
-      m_TileSpriteIndex: 4
+      m_TileIndex: 7
+      m_TileSpriteIndex: 7
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -3415,8 +3415,8 @@ Tilemap:
   - first: {x: 11, y: -4, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 4
-      m_TileSpriteIndex: 4
+      m_TileIndex: 7
+      m_TileSpriteIndex: 7
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -8382,13 +8382,13 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 027b0c1f7e552c64f8cd23b3370a4238, type: 2}
   - m_RefCount: 5
     m_Data: {fileID: 11400000, guid: 076fe947ffb790e43bc5350c250b6fa7, type: 2}
-  - m_RefCount: 5
+  - m_RefCount: 3
     m_Data: {fileID: 11400000, guid: ff919c9f15e04cf49932c31ae518d1c8, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: da40171e5055d7149a44154e14890104, type: 2}
   - m_RefCount: 3
     m_Data: {fileID: 11400000, guid: bd212c0f2e1962e4d8951901a9c049b0, type: 2}
-  - m_RefCount: 716
+  - m_RefCount: 718
     m_Data: {fileID: 11400000, guid: 45fff607175e3b144965b33f2abff779, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: a26bd6fa9f9554547ab4530a5ec090dc, type: 2}
@@ -8419,13 +8419,13 @@ Tilemap:
     m_Data: {fileID: 983719227259222623, guid: 581fbc1a103b3ae4bb43af080b5173b4, type: 3}
   - m_RefCount: 5
     m_Data: {fileID: -6140817651159749408, guid: 581fbc1a103b3ae4bb43af080b5173b4, type: 3}
-  - m_RefCount: 5
+  - m_RefCount: 3
     m_Data: {fileID: -9142128155541892877, guid: 581fbc1a103b3ae4bb43af080b5173b4, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -6832510437178910864, guid: 581fbc1a103b3ae4bb43af080b5173b4, type: 3}
   - m_RefCount: 3
     m_Data: {fileID: 3111784343657062698, guid: 581fbc1a103b3ae4bb43af080b5173b4, type: 3}
-  - m_RefCount: 716
+  - m_RefCount: 718
     m_Data: {fileID: 4270490583329330408, guid: 581fbc1a103b3ae4bb43af080b5173b4, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 6574695104469151284, guid: 581fbc1a103b3ae4bb43af080b5173b4, type: 3}

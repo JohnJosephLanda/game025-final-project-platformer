@@ -51,7 +51,7 @@ public class RatKing : MonoBehaviour
             headLight.intensity = ((lightLevel * lightRatio) / neededLight);
         }
 
-        if (isInLight && Vector2.Distance(transform.position, target.transform.position) < 3.3f && !invuln)
+        if (isInLight && Vector2.Distance(transform.position, target.transform.position) < 3.0f && !invuln)
         {
             lightLevel++;
             headLight.intensity = ((lightLevel * lightRatio) / neededLight);
@@ -75,9 +75,9 @@ public class RatKing : MonoBehaviour
             LimitLifeSpan timer = instantiatedObject.GetComponent<LimitLifeSpan>();
             float moreTemp = Random.Range(-1f, 1f);
             if (moreTemp >= 0)
-                temp.linearVelocity = new Vector2(20, 25);
+                temp.linearVelocity = new Vector2(Random.Range(3.0f, 8.0f), Random.Range(15.0f, 20.0f));
             else 
-                temp.linearVelocity = new Vector2(-20, 25);
+                temp.linearVelocity = new Vector2(-Random.Range(3.0f, 8.0f), Random.Range(15.0f, 20.0f));
             timer.setLifeSpan(10.0f);
             attackOnCooldown = attackCooldownAmount;
         }
@@ -95,7 +95,10 @@ public class RatKing : MonoBehaviour
         noAttack = true;
         if (phase <= summons.Length && summons[phase - 1] != null)
             summons[phase - 1].SetActive(true);
+        if (phase == 3)
+            death();
         yield return new WaitForSeconds(3.0f);
+        attackCooldownAmount -= (attackCooldownAmount * 0.15f);
         invuln = false;
         noAttack = false;
 

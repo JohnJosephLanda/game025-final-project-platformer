@@ -128,12 +128,12 @@ public class ChangingControler : MonoBehaviour
     {
         if ((target.transform.position.x >= transform.position.x && !inverse) || (target.transform.position.x <= transform.position.x && inverse))
         {
-            myRigidBody.linearVelocity = new Vector2(attackSpeed, (3f + (target.transform.position.y - this.transform.position.y)));
+            myRigidBody.linearVelocity = new Vector2(attackSpeed, (4f + (target.transform.position.y - this.transform.position.y)));
             transform.localScale = new Vector2(-scale, scale);
         }
         else
         {
-            myRigidBody.linearVelocity = new Vector2(-attackSpeed, (3f + (target.transform.position.y - this.transform.position.y)));
+            myRigidBody.linearVelocity = new Vector2(-attackSpeed, (4f + (target.transform.position.y - this.transform.position.y)));
             transform.localScale = new Vector2(scale, scale);
         }
 
@@ -153,5 +153,13 @@ public class ChangingControler : MonoBehaviour
         {
             this.transform.position = new Vector2(respawnX, respawnY);
         }
+    }
+
+    public void SetAlwaysAngry(bool angry)
+    {
+        extraLight = angry;
+        angryVisual.SetActive(true);
+        happyVisual.SetActive(false);
+        hornDamageBox.enabled = true;
     }
 }

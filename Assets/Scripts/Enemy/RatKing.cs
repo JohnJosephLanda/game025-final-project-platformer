@@ -76,9 +76,27 @@ public class RatKing : MonoBehaviour
         invuln = true;
         noAttack = true;
         if (phase <= summons.Length && summons[phase - 1] != null)
-            summons[phase -1].SetActive(true);
+            summons[phase - 1].SetActive(true);
         yield return new WaitForSeconds(3.0f);
         invuln = false;
         noAttack = false;
+
+        if (phase == 2)
+        {
+            MakeChanglingsAngry();
+        }
+    }
+
+
+
+
+
+    private void MakeChanglingsAngry()
+    {
+        ChangingControler[] changeControllerScripts = FindObjectsByType<ChangingControler>(FindObjectsSortMode.None);
+        for (int i = 0; i < changeControllerScripts.Length; i++)
+        {
+            changeControllerScripts[i].SetAlwaysAngry(true);
+        }
     }
 }

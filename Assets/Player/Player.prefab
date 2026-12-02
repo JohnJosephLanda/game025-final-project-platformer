@@ -610,7 +610,7 @@ MonoBehaviour:
     m_Bits: 8
   isGrounded: 0
   groundCheck: {fileID: 1137891247101367874}
-  groundCheckRadius: 0.1
+  groundCheckRadius: 0.3701836
   jumpSpeed: 10
   moveSpeed: 7
   dashSpeed: 35

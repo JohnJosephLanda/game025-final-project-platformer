@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using System.Collections;
 
 public class RatKing : MonoBehaviour
 {
@@ -10,6 +11,9 @@ public class RatKing : MonoBehaviour
     public Light2D headLight;
     private GameObject target;
     private float recoverTime = -10;
+    private bool invuln = false;
+    private bool noAttack = false;
+    private float lightRatio = 1.1f;
 
     private int lightLevel;
     public int neededLight;
@@ -39,21 +43,24 @@ public class RatKing : MonoBehaviour
                 lightLevel = 0;
                 recoverTime = -10;
             }
-            headLight.intensity = ((lightLevel * 2.0f) / neededLight);
+            headLight.intensity = ((lightLevel * lightRatio) / neededLight);
         }
 
-        if (isInLight && Vector2.Distance(transform.position, target.transform.position) < 3)
+        if (isInLight && Vector2.Distance(transform.position, target.transform.position) < 3 && !invuln)
         {
             lightLevel++;
-            headLight.intensity = ((lightLevel * 2.0f) / neededLight);
+            headLight.intensity = ((lightLevel * lightRatio) / neededLight);
             recoverTime = 1.0f;
         }
 
         if (lightLevel >= neededLight)
         {
             lightLevel = 0;
+            headLight.intensity = ((lightLevel * lightRatio) / neededLight);
+            neededLight += 500;
             phase++;
             print(phase);
+            StartCoroutine(changePhase());
         }
     }
 
@@ -61,5 +68,14 @@ public class RatKing : MonoBehaviour
     {
         rat.SetActive(false);
         exit.SetActive(false);
+    }
+
+    private IEnumerator changePhase()
+    {
+        invuln = true;
+        noAttack = true;
+        yield return new WaitForSeconds(1.0f);
+        invuln = false;
+        noAttack = false;
     }
 }

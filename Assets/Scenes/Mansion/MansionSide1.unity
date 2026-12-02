@@ -57602,6 +57602,10 @@ PrefabInstance:
       propertyPath: m_Tiles.Array.data[78].second.m_TileObjectToInstantiateIndex
       value: 65535
       objectReference: {fileID: 0}
+    - target: {fileID: 8693588394232206137, guid: beff41863c8afbf4fb0c498775f02c6d, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: d4352831cc9b3b1439f07560e72de91d, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

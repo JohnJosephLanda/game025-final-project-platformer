@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using System.Collections;
+using Unity.Mathematics;
 
 public class RatKing : MonoBehaviour
 {
@@ -16,6 +17,13 @@ public class RatKing : MonoBehaviour
     private float lightRatio = 3f;
     private float attackOnCooldown;
     public float attackCooldownAmount;
+    
+    private bool inSweepRange;
+    public Transform playerCheck;
+    public float checkRaduis;
+    public LayerMask whatIsPlayer;
+    public GameObject sweep;
+
 
     private int lightLevel;
     public int neededLight;
@@ -34,6 +42,7 @@ public class RatKing : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        inSweepRange = Physics2D.OverlapCircle(playerCheck.position, checkRaduis, whatIsPlayer);
         isInLight = Physics2D.OverlapCircle(lightCheck.position, lightCheckRaduis, whatIsLight);
         attackOnCooldown -= Time.deltaTime;
 
@@ -70,16 +79,25 @@ public class RatKing : MonoBehaviour
 
         if (attackOnCooldown <= 0 && !noAttack)
         {
-            GameObject instantiatedObject = Instantiate(orb, this.transform);
-            Rigidbody2D temp = instantiatedObject.GetComponent<Rigidbody2D>();
-            LimitLifeSpan timer = instantiatedObject.GetComponent<LimitLifeSpan>();
-            float moreTemp = Random.Range(-1f, 1f);
-            if (moreTemp >= 0)
-                temp.linearVelocity = new Vector2(Random.Range(3.0f, 8.0f), Random.Range(15.0f, 20.0f));
-            else 
-                temp.linearVelocity = new Vector2(-Random.Range(3.0f, 8.0f), Random.Range(15.0f, 20.0f));
-            timer.setLifeSpan(10.0f);
-            attackOnCooldown = attackCooldownAmount;
+            int extraTemp = UnityEngine.Random.Range(0, 4);
+            if (inSweepRange && extraTemp > 0)
+            {
+                noAttack = true;
+                StartCoroutine(SweepAttack());
+            }
+            else
+            {
+                GameObject instantiatedObject = Instantiate(orb, this.transform);
+                Rigidbody2D temp = instantiatedObject.GetComponent<Rigidbody2D>();
+                LimitLifeSpan timer = instantiatedObject.GetComponent<LimitLifeSpan>();
+                float moreTemp = UnityEngine.Random.Range(-1f, 1f);
+                if (moreTemp >= 0)
+                    temp.linearVelocity = new Vector2(UnityEngine.Random.Range(3.0f, 8.0f), UnityEngine.Random.Range(15.0f, 20.0f));
+                else 
+                    temp.linearVelocity = new Vector2(-UnityEngine.Random.Range(3.0f, 8.0f), UnityEngine.Random.Range(15.0f, 20.0f));
+                timer.setLifeSpan(10.0f);
+                attackOnCooldown = attackCooldownAmount;
+            }
         }
     }
 
@@ -106,6 +124,16 @@ public class RatKing : MonoBehaviour
         {
             MakeChanglingsAngry();
         }
+    }
+
+    private IEnumerator SweepAttack()
+    {
+        yield return new WaitForSeconds(0.5f);
+        sweep.SetActive(true);
+        yield return new WaitForSeconds(0.3f);
+        sweep.SetActive(false);
+        attackOnCooldown = attackCooldownAmount;
+        noAttack = false;
     }
 
 

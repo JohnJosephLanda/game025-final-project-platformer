@@ -104,7 +104,7 @@ public class ChangingControler : MonoBehaviour
                 inAttack = true;
                 myAnim.SetBool("InAttack", true);
                 if (!groundAhead)
-                    StartCoroutine(attack(true));
+                    StartCoroutine(attack(false));
                 else 
                     StartCoroutine(attack(false));
             }

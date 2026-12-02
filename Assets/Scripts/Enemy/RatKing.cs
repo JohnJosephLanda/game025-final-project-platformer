@@ -14,6 +14,8 @@ public class RatKing : MonoBehaviour
     private bool invuln = false;
     private bool noAttack = false;
     private float lightRatio = 3f;
+    private float attackOnCooldown;
+    public float attackCooldownAmount;
 
     private int lightLevel;
     public int neededLight;
@@ -21,6 +23,7 @@ public class RatKing : MonoBehaviour
     public GameObject rat;
     public GameObject exit;
     public GameObject[] summons;
+    public GameObject orb;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -32,6 +35,7 @@ public class RatKing : MonoBehaviour
     void Update()
     {
         isInLight = Physics2D.OverlapCircle(lightCheck.position, lightCheckRaduis, whatIsLight);
+        attackOnCooldown -= Time.deltaTime;
 
         if (lightLevel > 0)
             recoverTime -= Time.deltaTime;
@@ -47,7 +51,7 @@ public class RatKing : MonoBehaviour
             headLight.intensity = ((lightLevel * lightRatio) / neededLight);
         }
 
-        if (isInLight && Vector2.Distance(transform.position, target.transform.position) < 4f && !invuln)
+        if (isInLight && Vector2.Distance(transform.position, target.transform.position) < 3.3f && !invuln)
         {
             lightLevel++;
             headLight.intensity = ((lightLevel * lightRatio) / neededLight);
@@ -62,6 +66,20 @@ public class RatKing : MonoBehaviour
             phase++;
             print(phase);
             StartCoroutine(changePhase());
+        }
+
+        if (attackOnCooldown <= 0 && !noAttack)
+        {
+            GameObject instantiatedObject = Instantiate(orb, this.transform);
+            Rigidbody2D temp = instantiatedObject.GetComponent<Rigidbody2D>();
+            LimitLifeSpan timer = instantiatedObject.GetComponent<LimitLifeSpan>();
+            float moreTemp = Random.Range(-1f, 1f);
+            if (moreTemp >= 0)
+                temp.linearVelocity = new Vector2(20, 25);
+            else 
+                temp.linearVelocity = new Vector2(-20, 25);
+            timer.setLifeSpan(10.0f);
+            attackOnCooldown = attackCooldownAmount;
         }
     }
 

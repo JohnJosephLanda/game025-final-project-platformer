@@ -49998,6 +49998,10 @@ PrefabInstance:
       propertyPath: exit
       value: 
       objectReference: {fileID: 1273774401}
+    - target: {fileID: 6560558918732945320, guid: 84b33a191d0b6f248ac99a78063add09, type: 3}
+      propertyPath: neededLight
+      value: 500
+      objectReference: {fileID: 0}
     - target: {fileID: 7087866239241248817, guid: 84b33a191d0b6f248ac99a78063add09, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13.33875
@@ -50246,3 +50250,4 @@ SceneRoots:
   - {fileID: 1273774399}
   - {fileID: 322815743}
   - {fileID: 835617989}
+  - {fileID: 661384910}

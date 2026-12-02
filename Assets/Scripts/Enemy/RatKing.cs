@@ -42,7 +42,7 @@ public class RatKing : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         inSweepRange = Physics2D.OverlapCircle(playerCheck.position, checkRaduis, whatIsPlayer);
         isInLight = Physics2D.OverlapCircle(lightCheck.position, lightCheckRaduis, whatIsLight);
@@ -52,7 +52,7 @@ public class RatKing : MonoBehaviour
             recoverTime -= Time.deltaTime;
         if (recoverTime <= 0 && recoverTime > -5)
         {
-            lightLevel -= 30;
+            lightLevel -= 10;
             recoverTime = 1.0f;
             if (lightLevel < 0)
             {
@@ -73,7 +73,7 @@ public class RatKing : MonoBehaviour
         {
             lightLevel = 0;
             headLight.intensity = ((lightLevel * lightRatio) / neededLight);
-            neededLight += 400;
+            neededLight += 200;
             phase++;
             print(phase);
             StartCoroutine(changePhase());

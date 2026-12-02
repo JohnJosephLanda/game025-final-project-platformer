@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: 4ad2f3f372269ed479ff76251f17749c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3538229443032614241
+    second: doubleJumpJJJS_0
+  - first:
+      213: -5258035818773760978
+    second: doubleJumpJJJS_1
+  - first:
+      213: -5751458749040539067
+    second: doubleJumpJJJS_2
+  - first:
+      213: -3833602055244559931
+    second: doubleJumpJJJS_3
+  - first:
+      213: 1998427512530682629
+    second: doubleJumpJJJS_4
+  - first:
+      213: 967287625603599720
+    second: doubleJumpJJJS_5
+  - first:
+      213: -2397606545607265439
+    second: doubleJumpJJJS_6
+  - first:
+      213: 8318822741612612723
+    second: doubleJumpJJJS_7
+  - first:
+      213: -556929256455741043
+    second: doubleJumpJJJS_8
+  - first:
+      213: 4318829057468388116
+    second: doubleJumpJJJS_9
+  - first:
+      213: -3554346588463451133
+    second: doubleJumpJJJS_10
+  - first:
+      213: -1041502548160033525
+    second: doubleJumpJJJS_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: doubleJumpJJJS_0
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 141
+        width: 108
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16589cd9ee05a1130800000000000000
+      internalID: 3538229443032614241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doubleJumpJJJS_1
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 141
+        width: 130
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e24b5b5f744b707b0800000000000000
+      internalID: -5258035818773760978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doubleJumpJJJS_2
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 141
+        width: 139
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54a40238db6be20b0800000000000000
+      internalID: -5751458749040539067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doubleJumpJJJS_3
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 141
+        width: 135
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c9c0f6fd3f4ccac0800000000000000
+      internalID: -3833602055244559931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doubleJumpJJJS_4
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 141
+        width: 126
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50342c90c37dbbb10800000000000000
+      internalID: 1998427512530682629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doubleJumpJJJS_5
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 135
+        width: 107
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86dcbb778fe7c6d00800000000000000
+      internalID: 967287625603599720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doubleJumpJJJS_6
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 7
+        width: 107
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1637de1cc8df9bed0800000000000000
+      internalID: -2397606545607265439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doubleJumpJJJS_7
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 7
+        width: 107
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37cc24f5535627370800000000000000
+      internalID: 8318822741612612723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doubleJumpJJJS_8
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 7
+        width: 107
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d81eeefbac36548f0800000000000000
+      internalID: -556929256455741043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doubleJumpJJJS_9
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 7
+        width: 107
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 413d90845209feb30800000000000000
+      internalID: 4318829057468388116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doubleJumpJJJS_10
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 7
+        width: 107
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 304b30a0c9c6caec0800000000000000
+      internalID: -3554346588463451133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doubleJumpJJJS_11
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 7
+        width: 107
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0dc14853f6db81f0800000000000000
+      internalID: -1041502548160033525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      doubleJumpJJJS_0: 3538229443032614241
+      doubleJumpJJJS_1: -5258035818773760978
+      doubleJumpJJJS_10: -3554346588463451133
+      doubleJumpJJJS_11: -1041502548160033525
+      doubleJumpJJJS_2: -5751458749040539067
+      doubleJumpJJJS_3: -3833602055244559931
+      doubleJumpJJJS_4: 1998427512530682629
+      doubleJumpJJJS_5: 967287625603599720
+      doubleJumpJJJS_6: -2397606545607265439
+      doubleJumpJJJS_7: 8318822741612612723
+      doubleJumpJJJS_8: -556929256455741043
+      doubleJumpJJJS_9: 4318829057468388116
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: WaterAnim
+  m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.Tilemaps.AnimatedTile
+  m_AnimatedSprites:
+  - {fileID: -610265401024103709, guid: 17e8c43f1eb1107418d2a960dcd5f197, type: 3}
+  - {fileID: -8251573534970247017, guid: 17e8c43f1eb1107418d2a960dcd5f197, type: 3}
+  - {fileID: -1446038267962362637, guid: 17e8c43f1eb1107418d2a960dcd5f197, type: 3}
+  - {fileID: -2665258923747174029, guid: 17e8c43f1eb1107418d2a960dcd5f197, type: 3}
+  - {fileID: 7767289337217631867, guid: 17e8c43f1eb1107418d2a960dcd5f197, type: 3}
+  - {fileID: -7600649092577431127, guid: 17e8c43f1eb1107418d2a960dcd5f197, type: 3}
+  - {fileID: 3910247603906270697, guid: 17e8c43f1eb1107418d2a960dcd5f197, type: 3}
+  - {fileID: -8549605624447485483, guid: 17e8c43f1eb1107418d2a960dcd5f197, type: 3}
+  - {fileID: -5091701158575959745, guid: 17e8c43f1eb1107418d2a960dcd5f197, type: 3}
+  - {fileID: 2380863963814321035, guid: 17e8c43f1eb1107418d2a960dcd5f197, type: 3}
+  - {fileID: 3713643715155140077, guid: 17e8c43f1eb1107418d2a960dcd5f197, type: 3}
+  m_MinSpeed: 10
+  m_MaxSpeed: 10
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0

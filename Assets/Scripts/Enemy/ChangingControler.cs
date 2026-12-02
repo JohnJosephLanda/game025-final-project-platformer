@@ -12,7 +12,7 @@ public class ChangingControler : MonoBehaviour
     public GameObject angryVisual;
     public int moveSpeed;
     public float extraLightDuration;
-    private bool extraLight = false;
+    [SerializeField] private bool extraLight = false;
     private GameObject target;
     private Rigidbody2D myRigidBody;
     public float accerate;
@@ -104,7 +104,7 @@ public class ChangingControler : MonoBehaviour
                 inAttack = true;
                 myAnim.SetBool("InAttack", true);
                 if (!groundAhead)
-                    StartCoroutine(attack(true));
+                    StartCoroutine(attack(false));
                 else 
                     StartCoroutine(attack(false));
             }
@@ -128,12 +128,12 @@ public class ChangingControler : MonoBehaviour
     {
         if ((target.transform.position.x >= transform.position.x && !inverse) || (target.transform.position.x <= transform.position.x && inverse))
         {
-            myRigidBody.linearVelocity = new Vector2(attackSpeed, (3f + (target.transform.position.y - this.transform.position.y)));
+            myRigidBody.linearVelocity = new Vector2(attackSpeed, (4f + (target.transform.position.y - this.transform.position.y)));
             transform.localScale = new Vector2(-scale, scale);
         }
         else
         {
-            myRigidBody.linearVelocity = new Vector2(-attackSpeed, (3f + (target.transform.position.y - this.transform.position.y)));
+            myRigidBody.linearVelocity = new Vector2(-attackSpeed, (4f + (target.transform.position.y - this.transform.position.y)));
             transform.localScale = new Vector2(scale, scale);
         }
 
@@ -153,5 +153,13 @@ public class ChangingControler : MonoBehaviour
         {
             this.transform.position = new Vector2(respawnX, respawnY);
         }
+    }
+
+    public void SetAlwaysAngry(bool angry)
+    {
+        extraLight = angry;
+        angryVisual.SetActive(true);
+        happyVisual.SetActive(false);
+        hornDamageBox.enabled = true;
     }
 }

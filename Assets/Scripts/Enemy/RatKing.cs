@@ -47,7 +47,7 @@ public class RatKing : MonoBehaviour
             headLight.intensity = ((lightLevel * lightRatio) / neededLight);
         }
 
-        if (isInLight && Vector2.Distance(transform.position, target.transform.position) < 3 && !invuln)
+        if (isInLight && Vector2.Distance(transform.position, target.transform.position) < 4f && !invuln)
         {
             lightLevel++;
             headLight.intensity = ((lightLevel * lightRatio) / neededLight);

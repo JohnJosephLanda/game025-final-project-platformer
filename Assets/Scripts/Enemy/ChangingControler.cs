@@ -12,7 +12,7 @@ public class ChangingControler : MonoBehaviour
     public GameObject angryVisual;
     public int moveSpeed;
     public float extraLightDuration;
-    private bool extraLight = false;
+    [SerializeField] private bool extraLight = false;
     private GameObject target;
     private Rigidbody2D myRigidBody;
     public float accerate;

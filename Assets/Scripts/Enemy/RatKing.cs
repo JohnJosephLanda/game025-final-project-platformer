@@ -23,6 +23,7 @@ public class RatKing : MonoBehaviour
     public float checkRaduis;
     public LayerMask whatIsPlayer;
     public GameObject sweep;
+    private Animator myAnim;
 
 
     private int lightLevel;
@@ -37,6 +38,7 @@ public class RatKing : MonoBehaviour
     void Start()
     {
         target = GameObject.Find("Player");
+        myAnim = this.GetComponentInChildren<Animator>();
     }
 
     // Update is called once per frame
@@ -87,15 +89,8 @@ public class RatKing : MonoBehaviour
             }
             else
             {
-                GameObject instantiatedObject = Instantiate(orb, this.transform);
-                Rigidbody2D temp = instantiatedObject.GetComponent<Rigidbody2D>();
-                LimitLifeSpan timer = instantiatedObject.GetComponent<LimitLifeSpan>();
-                float moreTemp = UnityEngine.Random.Range(-1f, 1f);
-                if (moreTemp >= 0)
-                    temp.linearVelocity = new Vector2(UnityEngine.Random.Range(3.0f, 8.0f), UnityEngine.Random.Range(15.0f, 20.0f));
-                else 
-                    temp.linearVelocity = new Vector2(-UnityEngine.Random.Range(3.0f, 8.0f), UnityEngine.Random.Range(15.0f, 20.0f));
-                timer.setLifeSpan(10.0f);
+                myAnim.SetBool("Attack1", true);
+                StartCoroutine(endAnim());
                 attackOnCooldown = attackCooldownAmount;
             }
         }
@@ -134,6 +129,21 @@ public class RatKing : MonoBehaviour
         sweep.SetActive(false);
         attackOnCooldown = attackCooldownAmount;
         noAttack = false;
+    }
+
+    private IEnumerator endAnim()
+    {
+        yield return new WaitForSeconds(0.6f);
+        GameObject instantiatedObject = Instantiate(orb, this.transform);
+        Rigidbody2D temp = instantiatedObject.GetComponent<Rigidbody2D>();
+        LimitLifeSpan timer = instantiatedObject.GetComponent<LimitLifeSpan>();
+        float moreTemp = UnityEngine.Random.Range(-1f, 1f);
+        if (moreTemp >= 0)
+            temp.linearVelocity = new Vector2(UnityEngine.Random.Range(3.0f, 8.0f), UnityEngine.Random.Range(15.0f, 20.0f));
+        else 
+            temp.linearVelocity = new Vector2(-UnityEngine.Random.Range(3.0f, 8.0f), UnityEngine.Random.Range(15.0f, 20.0f));
+        timer.setLifeSpan(10.0f);
+        myAnim.SetBool("Attack1", false);
     }
 
 

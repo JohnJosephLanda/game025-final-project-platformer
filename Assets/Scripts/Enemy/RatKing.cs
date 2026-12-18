@@ -26,8 +26,8 @@ public class RatKing : MonoBehaviour
     private Animator myAnim;
 
 
-    private int lightLevel;
-    public int neededLight;
+    private float lightLevel;
+    public float neededLight;
     private int phase;
     public GameObject rat;
     public GameObject exit;
@@ -52,7 +52,7 @@ public class RatKing : MonoBehaviour
             recoverTime -= Time.deltaTime;
         if (recoverTime <= 0 && recoverTime > -5)
         {
-            lightLevel -= 10;
+            lightLevel -= (2 * Time.deltaTime);
             recoverTime = 1.0f;
             if (lightLevel < 0)
             {
@@ -64,16 +64,16 @@ public class RatKing : MonoBehaviour
 
         if (isInLight && Vector2.Distance(transform.position, target.transform.position) < 3.0f && !invuln)
         {
-            lightLevel++;
+            lightLevel += Time.deltaTime;
             headLight.intensity = ((lightLevel * lightRatio) / neededLight);
-            recoverTime = 1.0f;
+            recoverTime = 4.5f;
         }
 
         if (lightLevel >= neededLight)
         {
             lightLevel = 0;
             headLight.intensity = ((lightLevel * lightRatio) / neededLight);
-            neededLight += 200;
+            neededLight *= 1.25f;
             phase++;
             print(phase);
             StartCoroutine(changePhase());

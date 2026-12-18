@@ -54851,7 +54851,7 @@ PrefabInstance:
       objectReference: {fileID: 291535188}
     - target: {fileID: 6560558918732945320, guid: 84b33a191d0b6f248ac99a78063add09, type: 3}
       propertyPath: neededLight
-      value: 10
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6560558918732945320, guid: 84b33a191d0b6f248ac99a78063add09, type: 3}
       propertyPath: 'summons.Array.data[0]'
